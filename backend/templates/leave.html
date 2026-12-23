@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Leave Application</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+.form-box{
+
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+
+width:400px;
+margin:auto;
+margin-bottom:40px;
+}
+
+input, textarea{
+
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+
+border:none;
+border-radius:6px;
+}
+
+button{
+
+padding:10px 20px;
+
+border:none;
+border-radius:6px;
+
+background:#60a5fa;
+color:white;
+cursor:pointer;
+}
+
+.table-box{
+
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+
+width:700px;
+margin:auto;
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+}
+
+th, td{
+
+padding:10px;
+border-bottom:1px solid #334155;
+}
+
+th{
+color:#60a5fa;
+}
+
+.back{
+
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Leave Application</h1>
+
+
+<!-- Leave Form -->
+
+<div class="form-box">
+
+<form method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="date" name="date" required>
+
+<textarea name="reason" placeholder="Reason for leave" required></textarea>
+
+<button type="submit">Submit Leave</button>
+
+</form>
+
+</div>
+
+
+<!-- Leave History -->
+
+<div class="table-box">
+
+<h2>Leave Requests</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Reason</th>
+<th>Status</th>
+</tr>
+
+{% for leave in leaves %}
+
+<tr>
+<td>{{leave.name}}</td>
+<td>{{leave.date}}</td>
+<td>{{leave.reason}}</td>
+<td>{{leave.status}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+<div class="back">
+
+<a href="/home">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

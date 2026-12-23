@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Learning Hub</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+.upload-box{
+
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+
+width:400px;
+margin:auto;
+margin-bottom:40px;
+}
+
+input, select{
+
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+
+border:none;
+border-radius:6px;
+}
+
+button{
+
+padding:10px 20px;
+
+border:none;
+border-radius:6px;
+
+background:#60a5fa;
+color:white;
+cursor:pointer;
+}
+
+.section{
+
+margin-top:40px;
+}
+
+.file-list{
+
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+
+margin:20px auto;
+width:500px;
+}
+
+a{
+color:#60a5fa;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Learning Hub</h1>
+
+
+<!-- Upload Section -->
+
+<div class="upload-box">
+
+<form method="POST" enctype="multipart/form-data">
+
+<select name="category">
+
+<option value="notes">Notes</option>
+<option value="assignments">Assignments</option>
+<option value="pyq">Previous Year Questions</option>
+
+</select>
+
+<input type="file" name="file" required>
+
+<button type="submit">Upload</button>
+
+</form>
+
+</div>
+
+
+<!-- Notes -->
+
+<div class="section">
+
+<h2>Notes</h2>
+
+<div class="file-list">
+
+{% for file in notes %}
+
+<p>{{file}}</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- Assignments -->
+
+<div class="section">
+
+<h2>Assignments</h2>
+
+<div class="file-list">
+
+{% for file in assignments %}
+
+<p>{{file}}</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- PYQ -->
+
+<div class="section">
+
+<h2>Previous Year Questions</h2>
+
+<div class="file-list">
+
+{% for file in pyq %}
+
+<p>{{file}}</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<a href="/home">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>

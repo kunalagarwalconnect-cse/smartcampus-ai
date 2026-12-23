@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>AI Attendance</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.page {
+    padding: 40px;
+}
+
+/* CAMERA BOX */
+.camera-box {
+    background: rgba(22,32,57,0.75);
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.camera-box img {
+    border-radius: 10px;
+    width: 500px;
+}
+
+/* TABLE BOX */
+.table-box {
+    background: rgba(22,32,57,0.75);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* TABLE STYLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+thead {
+    background: rgba(99,102,241,0.2);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+th {
+    color: #8b9cff;
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+/* SCROLL TABLE */
+.table-wrapper {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 15px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<h1>AI Face Attendance</h1>
+
+<!-- CAMERA -->
+<div class="camera-box">
+    <img src="{{ url_for('video_feed') }}">
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+
+<h2>Attendance Records</h2>
+
+<div class="table-wrapper">
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+
+    <tbody id="attendance-body">
+        <!-- Data will load here -->
+    </tbody>
+</table>
+
+<div id="empty-msg" class="empty">No attendance yet</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+async function loadAttendance() {
+    try {
+        const response = await fetch('/get_attendance');
+        const data = await response.json();
+
+        const table = document.getElementById('attendance-body');
+        const emptyMsg = document.getElementById('empty-msg');
+
+        table.innerHTML = "";
+
+        if (data.length === 0) {
+            emptyMsg.style.display = "block";
+            return;
+        } else {
+            emptyMsg.style.display = "none";
+        }
+
+        data.forEach((row, index) => {
+            const tr = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${row.name}</td>
+                    <td>${row.date}</td>
+                    <td>${row.time}</td>
+                </tr>
+            `;
+            table.innerHTML += tr;
+        });
+
+    } catch (error) {
+        console.error("Error loading attendance:", error);
+    }
+}
+
+// Load initially
+loadAttendance();
+
+// Auto refresh every 2 seconds
+setInterval(loadAttendance, 2000);
+
+</script>
+
+</body>
+</html>

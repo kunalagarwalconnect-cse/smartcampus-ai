@@ -1,0 +1,482 @@
+/* ===============================
+GLOBAL RESET
+=============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===============================
+BODY
+=============================== */
+
+body {
+    background: radial-gradient(circle at top left, #0f172a, #020617 70%);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===============================
+PARTICLES BACKGROUND (FIXED)
+=============================== */
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;              /* IMPORTANT */
+    pointer-events: none;     /* 🔥 FIX CLICK ISSUE */
+}
+
+/* ===============================
+MAIN LAYOUT
+=============================== */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2; /* ABOVE PARTICLES */
+}
+
+/* ===============================
+SIDEBAR
+=============================== */
+
+.sidebar {
+    width: 230px;
+    background: rgba(10, 10, 40, 0.6);
+    backdrop-filter: blur(18px);
+    padding: 25px 18px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+.sidebar h2 {
+    color: #7aa2ff;
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 18px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #cbd5f5;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(122,162,255,0.15);
+    color: #7aa2ff;
+    transform: translateX(5px);
+}
+
+/* ===============================
+MAIN CONTENT
+=============================== */
+
+.main {
+    flex: 1;
+    padding: 30px 40px;
+    position: relative;
+}
+
+.main h1 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* ===============================
+USER PROFILE
+=============================== */
+
+.user-profile {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+/* ===============================
+LOGIN PAGE
+=============================== */
+
+.login-container {
+    height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 500px;
+    padding: 40px;
+    background: rgba(30,41,59,0.6);
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #020617;
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===============================
+STATS
+=============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+
+    margin-bottom: 40px;   /* 🔥 increased spacing */
+}
+.stats {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 20px;
+}
+.stat-card {
+    background: rgba(20,30,60,0.5);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px)scale(1.03);
+    box-shadow: 0 0 25px rgba(100,150,255,0.3);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.stat-card p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ===============================
+FEATURE CARDS
+=============================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+
+    margin-top: 20px;   /* 🔥 pushes cards down */
+}
+
+/* CARD */
+.card {
+    background: rgba(15, 20, 50, 0.6);
+    backdrop-filter: blur(16px);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    transition: 0.4s;
+    position: relative;
+    z-index: 5; /* 🔥 ensures clickable */
+    overflow: hidden;
+}
+
+/* Glow animation */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(122,162,255,0.25), transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 30px rgba(122,162,255,0.4);
+}
+
+/* TEXT */
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+/* ===============================
+BUTTONS (ANCHOR STYLE)
+=============================== */
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    background: linear-gradient(135deg, #6366f1, #7aa2ff);
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(122,162,255,0.7);
+}
+
+/* ===============================
+MISC CARD (CENTERED)
+=============================== */
+
+.center-card {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.misc-card {
+    width: 420px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2));
+    border: 1px solid rgba(122,162,255,0.3);
+}
+
+.misc-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 35px rgba(139,92,246,0.6);
+}
+
+/* ===============================
+TABLES
+=============================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th {
+    padding: 12px;
+    background: #1e293b;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ===============================
+FORMS
+=============================== */
+
+form {
+    background: rgba(30,41,59,0.6);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    background: #020617;
+    color: white;
+}
+
+/* ===============================
+SCROLLBAR
+=============================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 10px;
+}
+
+/* ===============================
+ANIMATIONS
+=============================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.stat-card {
+    animation: fadeIn 0.6s ease;
+}
+
+/* ===============================
+RESPONSIVE
+=============================== */
+
+@media(max-width:1200px) {
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 20px;
+    }
+}
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: -9999;          /* 🔥 VERY IMPORTANT */
+    pointer-events: none;
+}
+.container, .main, .cards, .card {
+    position: relative;
+    z-index: 10;
+}
+
+/* 🔥 FORCE FIX FOR CLICK ISSUE */
+
+body * {
+    pointer-events: auto !important;
+}
+
+#particles-js {
+    pointer-events: none !important;
+    z-index: -9999 !important;
+}
+
+.container,
+.main,
+.cards,
+.card,
+.btn,
+.sidebar {
+    position: relative !important;
+    z-index: 999 !important;
+}
+
+.sidebar a.active {
+    background: rgba(122,162,255,0.2);
+    color: #7aa2ff;
+}
+
+
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#loader::after {
+    content: "Loading...";
+    color: white;
+}
+#loader {
+    transition: opacity 0.5s ease;
+}
+

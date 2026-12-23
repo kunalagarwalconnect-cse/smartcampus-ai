@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>SmartCampus Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+.container{
+padding:40px;
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+.chart-card{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+canvas{
+background:white;
+border-radius:8px;
+padding:10px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#60a5fa;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Attendance Analytics</h1>
+
+<div class="chart-card">
+<canvas id="attendanceChart"></canvas>
+</div>
+
+<a href="/home">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+
+<!-- Flask Data -->
+<div id="data"
+data-names='{{ names | tojson }}'
+data-counts='{{ counts | tojson }}'>
+</div>
+
+
+<script>
+
+/* Read data passed from Flask */
+
+const studentNames = JSON.parse(
+document.getElementById("data").dataset.names
+);
+
+const attendanceCounts = JSON.parse(
+document.getElementById("data").dataset.counts
+);
+
+
+/* Create Chart */
+
+const ctx = document
+.getElementById("attendanceChart")
+.getContext("2d");
+
+
+new Chart(ctx, {
+
+type: "bar",
+
+data: {
+
+labels: studentNames,
+
+datasets: [{
+
+label: "Attendance Count",
+
+data: attendanceCounts,
+
+backgroundColor: [
+"#6366f1",
+"#8b5cf6",
+"#06b6d4",
+"#10b981",
+"#f59e0b",
+"#ef4444"
+],
+
+borderRadius:6
+
+}]
+
+},
+
+options: {
+
+responsive:true,
+
+plugins:{
+legend:{
+display:false
+}
+},
+
+scales:{
+y:{
+beginAtZero:true
+}
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SmartCampus AI Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>SmartCampus AI</h2>
+
+        <ul>
+            <li><a href="/home">🏠 Dashboard</a></li>
+            <li><a href="/attendance">📷 AI Attendance</a></li>
+            <li><a href="/learning">📚 Learning Hub</a></li>
+            <li><a href="/leave">📝 Leave Application</a></li>
+            <li><a href="/notices">📢 Notices</a></li>
+            <li><a href="/chatbot">🤖 AI Assistant</a></li>
+            <li><a href="/analytics">📊 Analytics</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <!-- USER PROFILE -->
+        <div class="user-profile">
+            <img src="https://i.pravatar.cc/40">
+            <span>Student</span>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Attendance Today</h3>
+                <p>{{ attendance_today }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Leaves</h3>
+                <p>{{ pending_leaves }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Notices</h3>
+                <p>{{ notices }}</p>
+            </div>
+
+        </div>
+
+        <!-- FEATURE CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>AI Attendance</h3>
+                <p>Mark attendance using facial recognition</p>
+                <a href="/attendance" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Digital Learning Hub</h3>
+                <p>Notes, Assignments and PYQ</p>
+                <a href="/learning" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Leave Application</h3>
+                <p>Apply leave online</p>
+                <a href="/leave" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Notices</h3>
+                <p>Latest announcements</p>
+                <a href="/notices" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>AI Assistant</h3>
+                <p>Ask academic questions</p>
+                <a href="/chatbot" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Admin Analytics</h3>
+                <p>View attendance insights</p>
+                
+                <a href="/analytics" class="btn">Open</a>
+            </div>
+
+        </div>
+
+        <!-- ✅ CENTERED MISC CARD -->
+        <div class="center-card">
+            <div class="card misc-card">
+                <h3>🚀 Miscellaneous Features</h3>
+                <p>More smart features coming soon</p>
+                
+                <a href="/misc" class="btn">Open</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+particlesJS("particles-js", {
+    particles: {
+        number: { value: 80 },
+        color: { value: "#6366f1" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        move: { enable: true, speed: 2 }
+    },
+    interactivity: {
+        events: {
+            onhover: { enable: true, mode: "repulse" }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
+
+<a href="/attendance" style="font-size:20px; color:red;">
+CLICK TEST
+</a>
+
+<script>
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        document.body.style.opacity = "0.5";
+    });
+});
+</script>
+
+<div id="loader"></div>
+

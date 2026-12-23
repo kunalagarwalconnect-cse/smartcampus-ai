@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>SmartCampus AI</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero{
+z-index:2;
+}
+
+.hero h1{
+font-size:60px;
+letter-spacing:2px;
+margin-bottom:10px;
+animation: glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #60a5fa;}
+to{text-shadow:0 0 25px #a78bfa;}
+}
+
+.hero p{
+opacity:.8;
+margin-bottom:30px;
+}
+
+.login-btn{
+
+padding:14px 32px;
+border:none;
+border-radius:8px;
+background:white;
+color:#111827;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:scale(1.1);
+}
+
+.features{
+margin-top:50px;
+display:flex;
+gap:50px;
+justify-content:center;
+}
+
+.feature{
+opacity:.8;
+transition:.3s;
+}
+
+.feature:hover{
+transform:translateY(-10px);
+opacity:1;
+}
+
+.feature i{
+font-size:30px;
+margin-bottom:10px;
+}
+
+#particles-js{
+position:absolute;
+width:100%;
+height:100%;
+z-index:1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="hero">
+
+<h1>SmartCampus AI</h1>
+
+<p>AI Powered Smart Campus Management Platform</p>
+
+<a href="/login">
+<button class="login-btn">Login to Portal</button>
+</a>
+
+<div class="features">
+
+<div class="feature">
+📷
+<p>AI Attendance</p>
+</div>
+
+<div class="feature">
+📚
+<p>Learning Hub</p>
+</div>
+
+<div class="feature">
+🤖
+<p>AI Assistant</p>
+</div>
+
+<div class="feature">
+📊
+<p>Analytics</p>
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<script>
+
+particlesJS("particles-js",{
+
+particles:{
+
+number:{value:70},
+
+color:{value:"#60a5fa"},
+
+shape:{type:"circle"},
+
+opacity:{value:.5},
+
+size:{value:3},
+
+line_linked:{
+enable:true,
+distance:150,
+color:"#60a5fa",
+opacity:0.3,
+width:1
+},
+
+move:{enable:true,speed:2}
+
+},
+
+interactivity:{
+events:{onhover:{enable:true,mode:"repulse"}}
+}
+
+});
+
+</script>
+
+</body>
+</html>
